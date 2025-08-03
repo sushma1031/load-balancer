@@ -15,7 +15,7 @@ This project implements a simple load balancer in Go using a round-robin schedul
 
 ## Usage
 
-**Backend Servers**
+### Backend Servers
 ```
 cd be
 go build -o bin/be
@@ -24,20 +24,31 @@ bin/be -P <port>
 The same binary can be used to set up on different ports.
 
 ---
-**Load Balancer**
+### Load Balancer
 
-Build:
+**Build:**
 ```
 cd lb
 go build -o bin/lb
 ```
 
-Run with a custom port and backend servers:
+**Run:**
 ```
-./lb -P <load_balancer_port> <IP1:PORT1> <IP2:PORT2> ...
+bin/lb [OPTIONS] BACKEND_IP [BACKEND_IP...]
 ```
 
-Example:
+Options:
+* `-P <port>`: Specifies the port on which the load balancer will listen.
+Default: 80
+
+* `-H <seconds>`: Sets the interval for performing periodic health checks on the backend servers.
+Default: 120 (in seconds)
+
+Positional Arguments:
+
+* `BACKEND_IP`: One or more backend server addresses (e.g., localhost:8081). These must be provided after any flags.
+
+**Example:**
 ```
-./lb -P 8080 127.1.1.0:8001 127.1.1.0:8002
+bin/lb -P 8080 -H 10 127.1.1.0:8001 127.1.1.0:8002
 ```

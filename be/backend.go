@@ -20,12 +20,16 @@ func hello(w http.ResponseWriter, req *http.Request) {
 	// Response
 	fmt.Fprintln(w, "Hello from Backend Server")
 }
+func health (w http.ResponseWriter, _ *http.Request) {
+	fmt.Fprintln(w, "Up")
+}
 
 func NewBackend () *Backend {
 	return &Backend{}
 }
 
 func (b *Backend) Run(port string) {
+	http.HandleFunc("/health", health)
 	http.HandleFunc("/", hello)
 
 	err := http.ListenAndServe(":" + port, nil)
